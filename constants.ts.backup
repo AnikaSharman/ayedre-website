@@ -1,0 +1,116 @@
+import { Service, Project, Partner } from './types';
+
+export const COMPANY_NAME = "Ayed Real Estate";
+export const TAGLINE = "Wir designen, bauen und renovieren für Sie Wohnhäuser, Ein- und Mehrfamilienhäuser.";
+
+export const SERVICES: Service[] = [
+  {
+    id: 'planning',
+    title: 'Planung & Design',
+    description: 'Unser erfahrenes Team aus Architekten und Designern bietet einen umfassenden Planungsservice vom Konzept bis zur Fertigstellung. Wir helfen bei Bauanträgen und Designideen.',
+    iconName: 'PenTool'
+  },
+  {
+    id: 'renovation',
+    title: 'Bausanierung & Renovierung',
+    description: 'Wir erwecken alte Gebäude zu neuem Leben. Von der Altbausanierung bis zur Modernisierung von Wohn- und Gewerbeimmobilien.',
+    iconName: 'Hammer'
+  },
+  {
+    id: 'drywall',
+    title: 'Trockenbau',
+    description: 'Reparieren, Installieren und Veredeln. Gips-, Stuckinstallationen, Deckenmontage und Lackierarbeiten für den perfekten Innenraum.',
+    iconName: 'Layers'
+  },
+  {
+    id: 'demolition',
+    title: 'Abrissarbeiten & Entsorgung',
+    description: 'Sicherer Abriss von Wohn- und Geschäftsgebäuden sowie professionelle Standortvorbereitung für Neubauprojekte.',
+    iconName: 'Trash2' // Represents disposal/clearing
+  },
+  {
+    id: 'garden-houses',
+    title: 'Gartenhäuser',
+    description: 'Verkauf und Aufbau von Holzerweiterungen, Gartenstudios, Sommerhäusern und Carports.',
+    iconName: 'Home'
+  },
+  {
+    id: 'gardening',
+    title: 'Garten- & Landschaftsbau',
+    description: 'Landschaftsinstallationen, Terrassen, Gehwege, Bepflanzung und Design für private und gewerbliche Projekte.',
+    iconName: 'Trees'
+  },
+  {
+    id: 'roofing',
+    title: 'Dacharbeiten',
+    description: 'Dachreinigung, Reparatur und Austausch zur Werterhaltung Ihrer Immobilie.',
+    iconName: 'ArrowUp' // Representing top/roof
+  },
+  {
+    id: 'maintenance',
+    title: 'Reparatur & Instandsetzung',
+    description: 'Umfassende Wartungsdienste für Decks, Patios, Garagen und allgemeine Hausreparaturen.',
+    iconName: 'Wrench'
+  }
+];
+
+export const PROJECTS: Project[] = [
+  {
+    id: 'negenborn',
+    title: 'Einfamilienhaus Negenborn',
+    location: '37643 Negenborn',
+    category: 'residential',
+    description: 'Ein attraktives Haus direkt an der Durchgangsstraße am Ortsrand.',
+    details: ['Wohnfläche: ca. 148 m²', 'Grundstück: ca. 204 m²', 'Zzgl. 60 m² Keller'],
+    imageUrl: 'https://picsum.photos/800/600?random=1'
+  },
+  {
+    id: 'feldberg',
+    title: 'Wohnhaus mit Pool',
+    location: 'Feldberger Seenlandschaft, OT Wrechen',
+    category: 'residential',
+    description: 'Wohn- und Ferienimmobilie ruhig gelegen auf einem großen Grundstück mit Obstbäumen und Pool in Seenähe.',
+    details: ['Grundstück: 4.518 m²', '4 Einheiten', 'Gesamtfläche: ca. 267 m²'],
+    imageUrl: 'https://picsum.photos/800/600?random=2'
+  },
+  {
+    id: 'seehausen-hotel',
+    title: 'Alter Bahnhof / Hotel',
+    location: 'Seehausen (Oberuckersee)',
+    category: 'hospitality',
+    description: 'Revitalisierung des ehemaligen Bahnhofsgebäudes zu einem Hotel. Ein Projekt in Zusammenarbeit mit der örtlichen Baubehörde.',
+    details: ['Teilfläche ca. 11.150 m²', 'Historisches Gebäude', 'Touristische Nutzung'],
+    imageUrl: 'https://picsum.photos/800/600?random=3'
+  },
+  {
+    id: 'deutleben',
+    title: 'Landwirtschaftliches Werkstattgelände',
+    location: 'Wettin-Löbejün, OT Deutleben',
+    category: 'commercial',
+    description: 'Großes Werkstattgelände in landwirtschaftlich geprägter Umgebung.',
+    details: ['Grundstück: ca. 9.332 m²', 'Nutzfläche: ca. 1.200 m²'],
+    imageUrl: 'https://picsum.photos/800/600?random=4'
+  },
+  {
+    id: 'varming',
+    title: 'Varming & Seehausen Resort',
+    location: 'Seehausen',
+    category: 'agricultural',
+    description: 'Innovatives Konzept für vertikale Landwirtschaft (Vertical Farming) kombiniert mit einem Resort, Camping und Forschungszentrum.',
+    details: ['Urban Farming', 'Hotel & Camping', 'Forschungszentrum'],
+    imageUrl: 'https://picsum.photos/800/600?random=5'
+  }
+];
+
+export const PARTNERS: Partner[] = [
+  { name: 'WKL GmbH' },
+  { name: 'Rohwedder' },
+  { name: 'VI-BIM Solutions' },
+  { name: 'MultiOne' },
+  { name: 'Kaayoo' },
+  { name: 'Varming GmbH' }
+];
+
+export const ABOUT_TEXT = `Ayed Real Estate ist ein internationales Unternehmen, das umfassende Dienstleistungen in Architektur und Ingenieurwesen, Planung und Innenarchitektur für neue Wohn- und Gewerbeimmobilien sowie Renovierungs- und Restaurierungsprojekte anbietet.
+
+Unsere Mission ist es, die Erfahrung beim Kauf und Verkauf von Immobilien zu modernisieren und zu verbessern, indem wir einen Geist der Zusammenarbeit, Innovation und Integrität pflegen. Mit einer einzigartigen Kombination aus fundiertem Fachwissen, wissenschaftlicher Herangehensweise und modernster Technologie bieten wir unseren Investoren erstklassige Renditen.`;
