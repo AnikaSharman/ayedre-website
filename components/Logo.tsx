@@ -49,15 +49,16 @@ const Logo: React.FC<LogoProps> = ({ className = "h-12", variant = 'default' }) 
                         data[i + 2] = 255;
                     } else if (variant === 'hero') {
                         // AYED (Blue part) -> White
-                        // REAL ESTATE (Grey part) -> Blue
+                        // REAL ESTATE (Grey part) -> Brighter Blue for visibility
                         if (isBlue) {
                             data[i] = 255;
                             data[i + 1] = 255;
                             data[i + 2] = 255;
                         } else if (isGrey) {
-                            data[i] = BRAND_BLUE.r;
-                            data[i + 1] = BRAND_BLUE.g;
-                            data[i + 2] = BRAND_BLUE.b;
+                            // Bright blue #60a5fa
+                            data[i] = 96;
+                            data[i + 1] = 165;
+                            data[i + 2] = 250;
                         }
                     } else if (variant === 'scrolled' || variant === 'default') {
                         // AYED (Blue part) -> Blue (keep or enforce brand blue)

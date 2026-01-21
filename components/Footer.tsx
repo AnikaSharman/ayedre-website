@@ -10,7 +10,7 @@ const Footer: React.FC = () => {
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-24">
           <div className="col-span-1 md:col-span-1">
             <a href="#" className="flex flex-col mb-8">
-              <Logo variant="hero" className="h-16" />
+              <Logo variant="hero" className="h-20" />
             </a>
             <p className="text-gray-400 text-sm leading-relaxed mb-6">
               Combining scientific approach with architectural excellence in the heart of Berlin.

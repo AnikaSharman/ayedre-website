@@ -26,8 +26,8 @@ const Navbar: React.FC = () => {
                     <Logo
                         variant={scrolled ? 'scrolled' : 'hero'}
                         className={`transition-all duration-500 ${scrolled
-                            ? 'h-10'
-                            : 'h-16 drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]'
+                            ? 'h-12'
+                            : 'h-20 drop-shadow-[0_0_20px_rgba(255,255,255,0.3)]'
                             }`}
                     />
                 </a>
