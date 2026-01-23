@@ -61,10 +61,13 @@ const Expertise = () => {
   )
 }
 
+import CustomCursor from './components/CustomCursor';
+
 const App: React.FC = () => {
   return (
     <LanguageProvider>
-      <div className="bg-background min-h-screen text-textMain font-sans selection:bg-accent-primary selection:text-white">
+      <div className="bg-background min-h-screen text-textMain font-sans selection:bg-accent-primary selection:text-white cursor-none">
+        <CustomCursor />
         <Navbar />
 
         <main>

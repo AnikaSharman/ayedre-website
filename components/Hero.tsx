@@ -1,11 +1,12 @@
 import React, { useRef } from 'react';
-import { motion, useScroll, useTransform, useMotionTemplate, useMotionValue, useSpring } from 'framer-motion';
+import { motion, useScroll, useTransform, useMotionValue, useSpring } from 'framer-motion';
 import { CONTENT } from '../constants';
+import Magnetic from './Magnetic';
 
 const Hero: React.FC = () => {
   const containerRef = useRef<HTMLDivElement>(null);
   const { scrollY } = useScroll();
-  
+
   // Parallax effect for background
   const yBg = useTransform(scrollY, [0, 1000], [0, 200]);
   const opacityHero = useTransform(scrollY, [0, 500], [1, 0]);
@@ -60,13 +61,13 @@ const Hero: React.FC = () => {
   };
 
   return (
-    <div 
+    <div
       ref={containerRef}
       onMouseMove={handleMouseMove}
       className="relative h-screen min-h-[800px] w-full overflow-hidden flex items-center justify-center bg-stone-900"
     >
       {/* Cinematic Background with Ken Burns Effect */}
-      <motion.div 
+      <motion.div
         style={{ y: yBg, opacity: opacityHero }}
         className="absolute inset-0 z-0"
       >
@@ -75,7 +76,7 @@ const Hero: React.FC = () => {
           animate={{ scale: 1.0 }}
           transition={{ duration: 10, ease: "easeOut" }}
           className="w-full h-full bg-cover bg-center"
-          style={{ 
+          style={{
             backgroundImage: `url('/hero_bg.png')`,
             filter: 'brightness(0.6) contrast(1.1) saturate(0.9)'
           }}
@@ -91,18 +92,25 @@ const Hero: React.FC = () => {
       {/* Animated Construction Lines (Parallax) */}
       <div className="absolute inset-0 z-10 pointer-events-none overflow-hidden opacity-30 mix-blend-screen">
         <motion.div
-           style={{ x: springX, height: "100%" }}
-           className="absolute left-[20%] top-0 w-[1px] bg-white/20"
+          style={{ x: springX, height: "100%" }}
+          className="absolute left-[20%] top-0 w-[1px] bg-white/20"
         />
         <motion.div
-           style={{ y: springY, width: "100%" }}
-           className="absolute top-[35%] left-0 h-[1px] bg-white/20"
+          style={{ y: springY, width: "100%" }}
+          className="absolute top-[35%] left-0 h-[1px] bg-white/20"
+        />
+        {/* Floating Architectural Elements (SVG Blueprints) */}
+        <motion.div
+          animate={{ y: [0, -20, 0], opacity: [0.1, 0.2, 0.1] }}
+          transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute top-[10%] right-[10%] w-64 h-64 border border-white/10 rounded-full"
         />
         <motion.div
-           style={{ x: useTransform(springX, x => x * -1.5), height: "60%" }} // Inverted movement
-           className="absolute right-[25%] bottom-0 w-[1px] bg-white/20"
+          animate={{ y: [0, 30, 0], rotate: [0, 45, 0], opacity: [0.05, 0.15, 0.05] }}
+          transition={{ duration: 12, repeat: Infinity, ease: "easeInOut" }}
+          className="absolute bottom-[20%] left-[5%] w-96 h-[1px] bg-white/10 origin-left"
         />
-        
+
         {/* Crosshair Marker */}
         <motion.div
           style={{ x: springX, y: springY }}
@@ -134,10 +142,10 @@ const Hero: React.FC = () => {
             animate="visible"
             className="overflow-hidden mb-10"
           >
-            <h1 className="text-6xl md:text-8xl lg:text-9xl font-serif text-white tracking-tight leading-[0.9]">
+            <h1 className="text-5xl sm:text-6xl md:text-8xl lg:text-9xl font-serif text-white tracking-tight leading-[0.9]">
               {words.map((word, index) => (
                 <motion.span variants={childVars} key={index} className="inline-block mr-[0.2em] last:mr-0">
-                   {word}
+                  {word}
                 </motion.span>
               ))}
             </h1>
@@ -147,18 +155,24 @@ const Hero: React.FC = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 1.2 }}
-            className="flex flex-col md:flex-row gap-6 md:items-center"
+            className="flex flex-col sm:flex-row gap-6 h-fit"
           >
-            <button className="group relative px-8 py-4 bg-white text-black text-sm uppercase tracking-widest font-bold overflow-hidden transition-colors hover:bg-stone-200">
-               <span className="relative z-10">View Projects</span>
-            </button>
-            <button className="relative px-8 py-4 border border-white/30 text-white text-sm uppercase tracking-widest font-medium hover:bg-white/10 transition-colors backdrop-blur-sm">
-              Investor Relations
-            </button>
+            <Magnetic strength={0.2}>
+              <button className="group relative px-10 py-5 bg-white text-black text-xs uppercase tracking-[0.2em] font-bold overflow-hidden transition-all hover:pr-12">
+                <span className="relative z-10">Explore Projects</span>
+                <span className="absolute right-4 opacity-0 group-hover:opacity-100 transition-opacity">→</span>
+              </button>
+            </Magnetic>
+
+            <Magnetic strength={0.2}>
+              <button className="relative px-10 py-5 border border-white/20 text-white text-xs uppercase tracking-[0.2em] font-medium hover:bg-white/5 transition-colors backdrop-blur-[2px]">
+                Invest With Us
+              </button>
+            </Magnetic>
           </motion.div>
         </div>
 
-        <div className="md:col-span-4 text-white/70 text-sm md:text-base font-light leading-relaxed border-t border-white/10 pt-8 pl-4 glass-panel backdrop-blur-[2px]">
+        <div className="md:col-span-4 text-white/70 text-sm md:text-base font-light leading-relaxed border-t border-white/10 pt-8 pl-0 md:pl-4 glass-panel backdrop-blur-[2px]">
           <motion.p
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -166,7 +180,7 @@ const Hero: React.FC = () => {
           >
             {CONTENT.hero.subtitle}
           </motion.p>
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ duration: 1, delay: 1.8 }}
@@ -178,9 +192,9 @@ const Hero: React.FC = () => {
         </div>
 
       </div>
-      
+
       {/* Scroll indicator */}
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2, duration: 1 }}
